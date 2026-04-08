@@ -1,0 +1,221 @@
+:root {
+    --primary: #0c7fbd;
+    --secondary: #00b4d8;
+    --bg: #f5f5f5;
+    --glass: rgba(255, 255, 255, 0.2);
+    --glass-border: rgba(255, 255, 255, 0.3);
+    --text: #333;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+}
+
+/* Glassmorphism Utility */
+.glass {
+    background: var(--glass);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    border-radius: 15px;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+}
+
+/* Navbar */
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 1rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+    transition: 0.4s;
+}
+
+nav.sticky {
+    background: var(--primary);
+    padding: 0.7rem 5%;
+}
+
+.logo {
+    color: white;
+    font-weight: bold;
+    font-size: 1.5rem;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+}
+
+.nav-links li a {
+    color: white;
+    text-decoration: none;
+    margin-left: 2rem;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.nav-links li a:hover {
+    color: var(--secondary);
+}
+
+/* Hero Section */
+.hero {
+    height: 100vh;
+    background: linear-gradient(45deg, var(--primary), var(--secondary));
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+}
+
+.hero h1 {
+    font-size: 4rem;
+    animation: fadeInUp 1s ease-out;
+}
+
+.hero p {
+    font-size: 1.5rem;
+    margin-top: 10px;
+    animation: fadeInUp 1.5s ease-out;
+}
+
+/* Floating Buttons */
+.floating-btns {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 2000;
+}
+
+.float-btn {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-decoration: none;
+    font-size: 1.5rem;
+    transition: 0.3s;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.whatsapp { background: #25d366; }
+.call { background: var(--primary); }
+
+.float-btn:hover { transform: scale(1.1); }
+
+/* Animations */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Grid for Services/Gallery */
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    padding: 5rem 10%;
+}
+
+.card {
+    padding: 2rem;
+    text-align: center;
+    transition: 0.4s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+}
+
+.img-zoom {
+    width: 100%;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+.img-zoom img {
+    width: 100%;
+    transition: 0.5s;
+}
+
+.img-zoom:hover img {
+    transform: scale(1.2);
+}
+
+/* Responsive Menu */
+@media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hero h1 { font-size: 2.5rem; }
+}
+/* Updated Navbar Styles */
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 1.5rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    /* Default state: Subtle glass effect so it's visible on white backgrounds */
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Sticky state: When scrolling down */
+nav.sticky {
+    padding: 0.8rem 5%;
+    background: var(--primary); /* Solid primary color */
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    border-bottom: none;
+}
+
+.logo {
+    color: var(--primary); /* Logo is blue by default */
+    font-weight: 800;
+    font-size: 1.5rem;
+    transition: 0.3s;
+}
+
+nav.sticky .logo, 
+nav.sticky .nav-links li a {
+    color: white; /* Everything turns white when background is blue */
+}
+
+.nav-links li a {
+    color: var(--text); /* Text is dark by default */
+    text-decoration: none;
+    margin-left: 2rem;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+/* Hero Section Adjustment */
+.hero {
+    /* Ensure hero text doesn't get hidden under the glass nav */
+    padding-top: 80px; 
+}
