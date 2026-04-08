@@ -219,3 +219,49 @@ nav.sticky .nav-links li a {
     /* Ensure hero text doesn't get hidden under the glass nav */
     padding-top: 80px; 
 }
+
+/* Mobile Menu Button - Hidden on Desktop */
+.menu-btn {
+    display: none;
+    color: var(--primary);
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+nav.sticky .menu-btn {
+    color: white;
+}
+
+/* Mobile Media Query */
+@media (max-width: 768px) {
+    .menu-btn {
+        display: block; /* Show button on mobile */
+    }
+
+    .nav-links {
+        position: fixed;
+        top: -100vh; /* Hide off-screen by default */
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(15px);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        transition: 0.5s ease;
+        gap: 2rem;
+    }
+
+    /* When menu is active */
+    .nav-links.active {
+        top: 0;
+    }
+
+    .nav-links li a {
+        margin: 0;
+        font-size: 1.5rem;
+        color: var(--primary) !important;
+    }
+}
